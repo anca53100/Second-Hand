@@ -121,13 +121,17 @@ describe('Cuentas', () => {
 
 describe('Artículos', () => {
   it('busca sin tildes, filtra y pagina', async () => {
-    const busqueda = await api('GET', '/items?q=calculo&limit=1');
+    const busqueda = await api('GET', '/items?q=MAQUINA');
     assert.equal(busqueda.data.length, 1);
-    assert.ok(Number(busqueda.headers.get('x-total-count')) >= 2);
+    assert.equal(busqueda.data[0].title, 'Máquina de escribir Remington');
 
-    const muebles = await api('GET', '/items?category=Muebles&condition=Como%20nuevo');
-    assert.ok(muebles.data.length > 0);
-    assert.ok(muebles.data.every((i) => i.category === 'Muebles' && i.condition === 'Como nuevo'));
+    const pagina = await api('GET', '/items?limit=2&page=2');
+    assert.equal(pagina.data.length, 2);
+    assert.equal(pagina.headers.get('x-total-count'), '6');
+
+    const ropa = await api('GET', '/items?category=Ropa&condition=Como%20nuevo');
+    assert.ok(ropa.data.length > 0);
+    assert.ok(ropa.data.every((i) => i.category === 'Ropa' && i.condition === 'Como nuevo'));
     assert.equal((await api('GET', '/items?sort=precio')).status, 400);
   });
 
@@ -162,7 +166,7 @@ describe('Artículos', () => {
 
 describe('Solicitudes', () => {
   const pedir = (token, itemId = '3') => api('POST', '/requests', {
-    token, body: { itemId, type: 'Donación', message: 'Me serviría mucho para mis clases.' },
+    token, body: { itemId, type: 'Donación', message: 'Me serviría mucho, la cuidaría bien.' },
   });
   const cambiar = (token, id, status) => api('PATCH', `/requests/${id}`, { token, body: { status } });
   const estado = async (id) => (await api('GET', `/items/${id}`)).data.status;
@@ -212,7 +216,7 @@ describe('Solicitudes', () => {
     const token = await login(ANA);
     assert.equal((await pedir(token, 'm1')).status, 400);
     const ajeno = await api('POST', '/requests', {
-      token, body: { itemId: '8', type: 'Intercambio', offeredItemId: '3', message: 'Te ofrezco algo que no es mío.' },
+      token, body: { itemId: '2', type: 'Intercambio', offeredItemId: '3', message: 'Te ofrezco algo que no es mío.' },
     });
     assert.ok(ajeno.data.errors.offeredItemId);
   });
