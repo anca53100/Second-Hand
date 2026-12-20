@@ -10,10 +10,10 @@ export async function seedDatabase({ adminPassword, userPassword, now = Date.now
   await Promise.all(models.map((Model) => Model.deleteMany({})));
 
   const categoryRows = [
-    ['c1', 'Libros', 'Activa'],
-    ['c2', 'Útiles escolares', 'Activa'],
-    ['c3', 'Ropa', 'Activa'],
-    ['c4', 'Muebles', 'Activa'],
+    ['c1', 'Tecnología', 'Activa'],
+    ['c2', 'Ropa', 'Activa'],
+    ['c3', 'Juegos', 'Activa'],
+    ['c4', 'Libros', 'Activa'],
     ['c5', 'Instrumentos musicales', 'Inactiva'],
   ];
   await Category.create(categoryRows.map(([id, name, status]) => ({ _id: id, name, status, createdAt: bogota('2026-06-01') })));
@@ -70,63 +70,49 @@ export async function seedDatabase({ adminPassword, userPassword, now = Date.now
   })));
 
   const itemRows = [
-    ['1', 'Cálculo de una variable, Stewart', 'Libros', 'Usado', 'Chapinero', 1,
-      ['Séptima edición, en español. Tiene subrayados a lápiz en los primeros tres capítulos y la pasta está completa. Lo usé dos semestres y ya no lo necesito.',
-        'El libro está en buen estado general. Las páginas están sin rasgaduras y todos los capítulos están intactos. Ideal para estudiantes de ingeniería o ciencias exactas.']],
-    ['2', 'Escritorio plegable de madera', 'Muebles', 'Usado', 'Teusaquillo', 2, ['Escritorio plegable de madera, ideal para espacios pequeños. Tiene marcas leves de uso.']],
-    ['3', 'Calculadora científica Casio', 'Útiles escolares', 'Como nuevo', 'Suba', 2, ['Calculadora científica Casio, funciona perfecto. Incluye la tapa protectora.']],
-    ['4', 'Chaqueta impermeable talla M', 'Ropa', 'Usado', 'Chapinero', 3, ['Chaqueta impermeable talla M, sirve para la lluvia de Bogotá. Cierres en buen estado.']],
-    ['5', 'Set de lápices de dibujo técnico', 'Útiles escolares', 'Como nuevo', 'Usaquén', 3, ['Set de lápices de dibujo técnico sin estrenar, con varias durezas.']],
-    ['6', 'Silla de oficina ergonómica', 'Muebles', 'Desgastado', 'Fontibón', 4, ['Silla ergonómica con ruedas y altura regulable. El tapizado tiene un pequeño desgaste.']],
-    ['7', 'Física universitaria, Sears Zemansky', 'Libros', 'Usado', 'Suba', 5, ['Volumen 1 de Física universitaria. Algunas páginas con notas al margen.']],
-    ['8', 'Álgebra lineal, Grossman', 'Libros', 'Como nuevo', 'Teusaquillo', 6, ['Casi sin uso, sin subrayados. Perfecto para el curso de álgebra lineal.']],
-    ['9', 'Mesa auxiliar blanca', 'Muebles', 'Como nuevo', 'Kennedy', 7, ['Mesa auxiliar blanca de 40 cm, ideal como mesa de noche.']],
-    ['10', 'Estantería de 4 niveles', 'Muebles', 'Usado', 'Engativá', 8, ['Estantería metálica de cuatro niveles. Hay que armarla, incluye los tornillos.']],
-    ['11', 'Buzo de lana talla S', 'Ropa', 'Usado', 'Usaquén', 9, ['Buzo de lana talla S, color gris. Sin bolitas ni manchas.']],
-    ['12', 'Jeans talla 30', 'Ropa', 'Como nuevo', 'Barrios Unidos', 10, ['Jeans azul oscuro talla 30, usados un par de veces.']],
-    ['13', 'Bata de laboratorio talla M', 'Ropa', 'Como nuevo', 'Chapinero', 11, ['Bata blanca de laboratorio talla M, nunca usada.']],
-    ['14', 'Compás y escuadras', 'Útiles escolares', 'Usado', 'Suba', 12, ['Juego de compás y dos escuadras para dibujo técnico.']],
-    ['15', 'Cuadernos universitarios x5', 'Útiles escolares', 'Como nuevo', 'Teusaquillo', 13, ['Cinco cuadernos universitarios de 100 hojas, sin usar.']],
-    ['16', 'Química general, Chang', 'Libros', 'Usado', 'Fontibón', 14, ['Edición en español, con el CD de ejercicios incluido.']],
-    ['17', 'Lámpara de escritorio LED', 'Muebles', 'Como nuevo', 'Santa Fe', 15, ['Lámpara LED con brazo flexible y tres niveles de luz.']],
-    ['18', 'Mochila para portátil', 'Útiles escolares', 'Usado', 'Kennedy', 16, ['Mochila con compartimento acolchado para portátil de hasta 15 pulgadas.']],
+    ['1', 'Control inalámbrico de Xbox', 'Tecnología', 'Como nuevo', 'Chapinero', 1, 'o1', ['control', 'control-2'],
+      ['Control inalámbrico de Xbox en color blanco. Todos los botones y las palancas responden bien.',
+        'Lo entrego porque ya no tengo la consola. Funciona también en un computador con Bluetooth.']],
+    ['2', 'Ajedrez temático', 'Juegos', 'Como nuevo', 'Chapinero', 2, 'u4', ['ajedrez', 'ajedrez-2'],
+      ['Ajedrez con piezas de indígenas y españoles pintadas a mano. Está completo y el tablero es la caja.']],
+    ['3', 'Máquina de escribir Remington', 'Tecnología', 'Desgastado', 'Suba', 2, 'o3', ['maquina', 'maquina-2'],
+      ['Máquina de escribir Remington Performer. Le hace falta cambiar la cinta y tiene marcas de uso.']],
+    ['4', 'Camiseta de Santa Fe', 'Ropa', 'Como nuevo', 'Teusaquillo', 3, 'u6', ['camiseta-santa-fe', 'camisetas'],
+      ['Camiseta conmemorativa de los 10 años de la Copa Sudamericana. Sin estampado en la espalda.']],
+    ['5', 'Amplificador para guitarra y bajo', 'Tecnología', 'Usado', 'Rafael Uribe Uribe', 4, 'o1', ['amplificador', 'amplificador-2'],
+      ['Amplificador pequeño para guitarra eléctrica y bajo, con entrada de audífonos.']],
+    ['6', 'Camiseta de Real Cartagena', 'Ropa', 'Como nuevo', 'Santa Fe', 5, 'u5', ['camiseta-cartagena', 'camisetas'],
+      ['Camiseta de Real Cartagena, temporada 2025. La usé un par de veces.']],
   ];
-  const firstImages = { 1: 'calculo', 2: 'escritorio', 3: 'calculadora', 4: 'chaqueta' };
-  const owners = ['o1', 'o2', 'o3', 'o4'];
-  const requestedOwners = { 4: 'u6', 7: 'u5', 17: 'u4' };
+  const photoPaths = (names) => names.map((name) => `/images/items/${name}.jpg`);
 
-  await Item.create(itemRows.map(([id, title, category, condition, location, days, description], i) => {
-    // Solo los cuatro primeros tienen una segunda imagen.
-    const photos = firstImages[id] ? [firstImages[id], `${firstImages[id]}-2`] : [`item-${id}`];
-    return {
-      _id: id,
-      title,
-      categoryId: categoryId(category),
-      condition,
-      location,
-      description,
-      images: photos.map((name) => `/images/items/${name}.jpg`),
-      status: id === '7' ? 'En proceso' : 'Disponible',
-      ownerId: requestedOwners[id] ?? owners[i % owners.length],
-      createdAt: daysAgo(days),
-    };
-  }));
+  await Item.create(itemRows.map(([id, title, category, condition, location, days, ownerId, photos, description]) => ({
+    _id: id,
+    title,
+    categoryId: categoryId(category),
+    condition,
+    location,
+    description,
+    images: photoPaths(photos),
+    status: id === '6' ? 'En proceso' : 'Disponible',
+    ownerId,
+    createdAt: daysAgo(days),
+  })));
 
+  // Las publicaciones de Ana, una por cada estado que ve su dueña.
   const myRows = [
-    ['m1', 'Cálculo de una variable, Stewart', 'Libros', 'Usado', '2026-09-02', 'Disponible', 'calculo'],
-    ['m2', 'Escritorio plegable de madera', 'Muebles', 'Usado', '2026-08-28', 'Inactivo', 'escritorio'],
-    ['m3', 'Calculadora científica Casio', 'Útiles escolares', 'Como nuevo', '2026-08-19', 'Entregado', 'calculadora'],
-    ['m4', 'Chaqueta impermeable talla M', 'Ropa', 'Usado', '2026-08-15', 'Disponible', 'chaqueta'],
-    ['m5', 'Set de lápices de dibujo técnico', 'Útiles escolares', 'Como nuevo', '2026-08-10', 'Disponible', 'item-5'],
+    ['m1', 'Camiseta de Colombia, 100 años', 'Como nuevo', '2026-09-02', 'Disponible', 'Ropa', ['camiseta-colombia', 'camisetas']],
+    ['m2', 'Lote de tres camisetas de fútbol', 'Como nuevo', '2026-08-28', 'Inactivo', 'Ropa', ['camisetas']],
+    ['m3', 'Amplificador para guitarra', 'Usado', '2026-08-19', 'Entregado', 'Tecnología', ['amplificador-2']],
   ];
-  await Item.create(myRows.map(([id, title, category, condition, date, status, image]) => ({
+  await Item.create(myRows.map(([id, title, condition, date, status, category, photos]) => ({
     _id: id,
     title,
     categoryId: categoryId(category),
     condition,
     location: 'Chapinero',
     description: ['Artículo en buen estado, listo para entregar a quien lo necesite.'],
-    images: [`/images/items/${image}.jpg`],
+    images: photoPaths(photos),
     status,
     ownerId: 'u0',
     createdAt: bogota(date),
@@ -140,29 +126,29 @@ export async function seedDatabase({ adminPassword, userPassword, now = Date.now
     requesterId: 'u0',
     ownerId: 'u6',
     type: 'Donación',
-    message: 'Hola, la necesito para las salidas de campo de este semestre.',
+    message: 'Hola, soy hincha de Santa Fe y la usaría para ir al estadio.',
     createdAt: daysAgo(1),
   });
   requests.push({
     _id: '2',
-    itemId: '7',
+    itemId: '6',
     requesterId: 'u0',
     ownerId: 'u5',
     type: 'Intercambio',
-    offeredItemId: 'm5',
-    offeredTitle: 'Set de lápices de dibujo técnico',
-    message: 'Te puedo dar mi set de lápices de dibujo técnico, están nuevos.',
+    offeredItemId: 'm1',
+    offeredTitle: 'Camiseta de Colombia, 100 años',
+    message: 'Te puedo dar mi camiseta de Colombia, está como nueva.',
     status: 'Aceptada',
     acceptedAt: daysAgo(2),
     createdAt: daysAgo(4),
   });
   requests.push({
     _id: '3',
-    itemId: '17',
+    itemId: '2',
     requesterId: 'u0',
     ownerId: 'u4',
     type: 'Donación',
-    message: 'Me serviría mucho para estudiar en las noches.',
+    message: 'Me gustaría para jugar con mi familia los fines de semana.',
     status: 'Rechazada',
     createdAt: daysAgo(10),
   });
@@ -173,7 +159,7 @@ export async function seedDatabase({ adminPassword, userPassword, now = Date.now
     requesterId: 'u1',
     ownerId: 'u0',
     type: 'Donación',
-    message: 'Lo necesito para el curso de este semestre, puedo recogerlo cuando te sirva.',
+    message: 'Me gustaría tenerla para ver los partidos, puedo recogerla cuando te sirva.',
     createdAt: bogota('2026-09-06'),
   });
   requests.push({
@@ -182,8 +168,8 @@ export async function seedDatabase({ adminPassword, userPassword, now = Date.now
     requesterId: 'u2',
     ownerId: 'u0',
     type: 'Intercambio',
-    offeredTitle: 'una silla giratoria',
-    message: '¿Tengo una silla en buen estado, te interesa?',
+    offeredTitle: 'una chaqueta impermeable',
+    message: 'Tengo una chaqueta en buen estado, ¿te interesa?',
     status: 'Rechazada',
     createdAt: bogota('2026-09-05'),
   });

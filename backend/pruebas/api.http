@@ -2,16 +2,15 @@
 
 @itemVictor = 1
 @itemCamiloRojas = 3
-@itemGrossman = 8
-@anaCalculo = m1
-@anaEscritorio = m2
-@anaCalculadora = m3
-@anaChaqueta = m4
+@itemAndres = 2
+@anaCamiseta = m1
+@anaLote = m2
+@anaAmplificador = m3
 @solicitudAceptadaDeAna = 2
 @recibidaPendiente = rr1
 @recibidaRechazada = rr2
 @sara = u3
-@catMuebles = c4
+@catLibros = c4
 @catInstrumentos = c5
 
 ### Estado de la API y de la base
@@ -125,10 +124,10 @@ Content-Type: application/json
 GET {{baseUrl}}/items
 
 ### Buscar, filtrar, ordenar y paginar
-GET {{baseUrl}}/items?q=calculo&condition=Usado&condition=Como%20nuevo&sort=title&limit=5&page=1
+GET {{baseUrl}}/items?q=maquina&condition=Desgastado&condition=Como%20nuevo&sort=title&limit=5&page=1
 
 ### Filtrar por categoría y localidad
-GET {{baseUrl}}/items?category=Muebles&location=Kennedy
+GET {{baseUrl}}/items?category=Ropa&location=Teusaquillo
 
 ### Los cuatro más recientes
 GET {{baseUrl}}/items?limit=4&sort=recent
@@ -137,7 +136,7 @@ GET {{baseUrl}}/items?limit=4&sort=recent
 GET {{baseUrl}}/items/{{itemVictor}}
 
 ### 404: los inactivos no se ven sin sesión
-GET {{baseUrl}}/items/{{anaEscritorio}}
+GET {{baseUrl}}/items/{{anaLote}}
 
 ### Mis publicaciones
 GET {{baseUrl}}/items/mine
@@ -172,17 +171,17 @@ Content-Type: application/json
 }
 
 ### Editar mi publicación
-PUT {{baseUrl}}/items/{{anaCalculo}}
+PUT {{baseUrl}}/items/{{anaCamiseta}}
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 {
-  "title": "Cálculo de una variable, Stewart (7.ª edición)",
-  "category": "Libros",
-  "condition": "Usado",
+  "title": "Camiseta de Colombia, 100 años (talla M)",
+  "category": "Ropa",
+  "condition": "Como nuevo",
   "description": "Artículo en buen estado, listo para entregar a quien lo necesite.",
   "location": "Chapinero",
-  "photos": ["/images/items/calculo.jpg"]
+  "photos": ["/images/items/camiseta-colombia.jpg"]
 }
 
 ### 403: editar una publicación ajena
@@ -193,21 +192,21 @@ Content-Type: application/json
 { "title": "No es mío" }
 
 ### 409: ya fue entregada
-PUT {{baseUrl}}/items/{{anaCalculadora}}
+PUT {{baseUrl}}/items/{{anaAmplificador}}
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 {
-  "title": "Calculadora científica Casio",
-  "category": "Útiles escolares",
-  "condition": "Como nuevo",
+  "title": "Amplificador para guitarra",
+  "category": "Tecnología",
+  "condition": "Usado",
   "description": "Artículo en buen estado, listo para entregar a quien lo necesite.",
   "location": "Chapinero",
-  "photos": ["/images/items/calculadora.jpg"]
+  "photos": ["/images/items/amplificador-2.jpg"]
 }
 
 ### Activar una publicación
-PATCH {{baseUrl}}/items/{{anaEscritorio}}/status
+PATCH {{baseUrl}}/items/{{anaLote}}/status
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
@@ -230,7 +229,7 @@ Content-Type: application/json
 {
   "itemId": "{{itemCamiloRojas}}",
   "type": "Donación",
-  "message": "Hola, me serviría mucho para mis clases de estadística."
+  "message": "Hola, me gustaría mucho para escribir cartas. La cuidaría bien."
 }
 
 ### Proponer un intercambio
@@ -239,10 +238,10 @@ Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 {
-  "itemId": "{{itemGrossman}}",
+  "itemId": "{{itemAndres}}",
   "type": "Intercambio",
-  "offeredItemId": "{{anaChaqueta}}",
-  "message": "Te ofrezco mi chaqueta impermeable a cambio del libro."
+  "offeredItemId": "{{anaCamiseta}}",
+  "message": "Te ofrezco mi camiseta de Colombia a cambio del ajedrez."
 }
 
 ### 400: pedir mi propio artículo
@@ -250,7 +249,7 @@ POST {{baseUrl}}/requests
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
-{ "itemId": "{{anaCalculo}}", "type": "Donación", "message": "Es mi propio artículo." }
+{ "itemId": "{{anaCamiseta}}", "type": "Donación", "message": "Es mi propio artículo." }
 
 ### Solicitudes que recibió Camilo
 GET {{baseUrl}}/requests/received
@@ -345,11 +344,11 @@ Content-Type: application/json
 { "name": "Juguetes" }
 
 ### Renombrar una categoría
-PUT {{baseUrl}}/categories/{{catMuebles}}
+PUT {{baseUrl}}/categories/{{catLibros}}
 Authorization: Bearer {{admin}}
 Content-Type: application/json
 
-{ "name": "Muebles y decoración" }
+{ "name": "Libros y revistas" }
 
 ### Activar una categoría
 PATCH {{baseUrl}}/categories/{{catInstrumentos}}/status

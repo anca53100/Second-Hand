@@ -12,17 +12,17 @@
   <a href="LICENSE"><img src="docs/readme/insignias/licencia.svg" height="20" alt="Licencia: todos los derechos reservados"></a>
 </p>
 
-Second Hand es una aplicación web para donar e intercambiar artículos de segunda mano entre personas de Bogotá, como libros, útiles escolares, ropa y muebles. Quien tiene algo que ya no usa lo publica con fotos; quien lo necesita lo pide en donación o propone un intercambio, y el dueño decide. No se maneja dinero.
+Second Hand es una aplicación web para donar e intercambiar artículos de segunda mano entre personas de Bogotá, como ropa, libros, tecnología o juegos. Quien tiene algo que ya no usa lo publica con fotos; quien lo necesita lo pide en donación o propone un intercambio, y el dueño decide. No se maneja dinero.
 
 Está hecha con React y Vite en el frontend, y con Node.js, Express y MongoDB en la API. Todo se publica junto en Vercel: [second-hand-zeta-two.vercel.app](https://second-hand-zeta-two.vercel.app).
 
 ## Demo
 
-<img src="docs/readme/demo.gif" width="100%" alt="Recorrido por Second Hand. Ana entra con su cuenta, busca «calculadora cient» sin tilde, revisa las dos imágenes del artículo y lo pide en donación con un mensaje. Camilo, el dueño, recibe la solicitud, confirma que la acepta y el artículo pasa a «En proceso». Al final, Ana ve el correo y el teléfono de Camilo para coordinar la entrega.">
+<img src="docs/readme/demo.gif" width="100%" alt="Recorrido por Second Hand. Ana entra con su cuenta, busca «maquina de esc» sin tilde, revisa las dos fotos de una máquina de escribir Remington y la pide en donación con un mensaje. Camilo, el dueño, recibe la solicitud, confirma que la acepta y el artículo pasa a «En proceso». Al final, Ana ve el correo y el teléfono de Camilo para coordinar la entrega.">
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/readme/publicar.png" alt="Publicar un artículo: formulario con título, categoría, estado, descripción y localidad, y tres imágenes cargadas de un máximo de cinco, la primera marcada como portada."></td>
+    <td width="50%"><img src="docs/readme/publicar.png" alt="Publicar un artículo: formulario con título, categoría, estado, descripción y localidad, y cuatro fotos de camisetas de fútbol de un máximo de cinco, la primera marcada como portada."></td>
     <td width="50%"><img src="docs/readme/panel.png" alt="Panel de administración, sección Usuarios: buscador, filtros por estado y rol, campo para dar permisos de administrador por correo y una tabla de cuentas con botones para inactivar o reactivar."></td>
   </tr>
   <tr>
@@ -30,14 +30,14 @@ Está hecha con React y Vite en el frontend, y con Node.js, Express y MongoDB en
     <td align="center">Panel de administración</td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/readme/movil.png" alt="Tres pantallas en el celular: Explorar con sus filtros, el detalle de un libro de cálculo con sus imágenes y las solicitudes recibidas con botones para aceptar o rechazar."></td>
+    <td colspan="2"><img src="docs/readme/movil.png" alt="Tres pantallas en el celular: Explorar con sus filtros, el detalle de un control de Xbox con sus fotos y las solicitudes recibidas con botones para aceptar o rechazar."></td>
   </tr>
   <tr>
     <td colspan="2" align="center">En el celular</td>
   </tr>
 </table>
 
-La demo se grabó con la aplicación en funcionamiento y los datos de ejemplo del repositorio. Las cuentas son de prueba y los artículos llevan ilustraciones en lugar de fotos.
+La demo se grabó con la aplicación en funcionamiento y los datos de ejemplo del repositorio. Las cuentas son de prueba; las fotos son de artículos reales.
 
 ## Qué hace
 
@@ -134,7 +134,7 @@ backend/
     utils/         correo, fechas, textos y formato de las respuestas
   pruebas/         pruebas automáticas y peticiones de ejemplo (api.http)
 frontend/
-  public/          favicon e ilustraciones de los artículos de ejemplo
+  public/          favicon y fotos de los artículos de ejemplo
   src/
     pages/         una página por ruta
     components/    componentes, agrupados por sección
@@ -160,7 +160,7 @@ Victor Díaz · [victikordiaz.dev](https://victikordiaz.dev) · [github.com/vict
 
 ## Licencia
 
-Todos los derechos reservados. El código está publicado para leerlo como muestra de trabajo; copiarlo, modificarlo o usarlo requiere permiso escrito. El nombre Second Hand, el logo, las ilustraciones y la identidad visual tampoco están licenciados. Ver [LICENSE](LICENSE).
+Todos los derechos reservados. El código está publicado para leerlo como muestra de trabajo; copiarlo, modificarlo o usarlo requiere permiso escrito. El nombre Second Hand, el logo, las fotos y la identidad visual tampoco están licenciados. Ver [LICENSE](LICENSE).
 
 Créditos de terceros:
 

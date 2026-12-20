@@ -56,7 +56,7 @@ Cada artículo tiene título, categoría, estado de uso (Como nuevo, Usado o Des
 
 Recibir una solicitud no cambia el artículo. Los que están En proceso o Entregados se pueden abrir con su enlace. Los inactivos, y los de cuentas inactivas, solo los ven su dueño y los administradores. Nada se borra de la base.
 
-**Búsqueda.** El modelo guarda una copia del título y la descripción sin tildes ni mayúsculas; por eso «calculo» encuentra «Cálculo».
+**Búsqueda.** El modelo guarda una copia del título y la descripción sin tildes ni mayúsculas; por eso «maquina» encuentra «Máquina».
 
 **Fotos.** El navegador reduce cada foto a 1000 px por lado y la convierte en JPG antes de enviarla. La API solo acepta JPG o PNG, de hasta 5 MB cada una. Se guardan dentro del artículo, en base64. Las listas entregan solo la portada y el detalle las trae todas.
 
@@ -183,7 +183,7 @@ Sin correo configurado, el enlace se imprime en la terminal de la API. En Vercel
 
 ## Datos de ejemplo
 
-`npm --prefix backend run seed` borra la base y carga 15 cuentas, 5 categorías, 23 artículos y 6 solicitudes. Los artículos usan ilustraciones propias, guardadas en `frontend/public/images/items/`.
+`npm --prefix backend run seed` borra la base y carga 15 cuentas, 5 categorías, 9 artículos y 6 solicitudes. Las fotos son de artículos reales y están en `frontend/public/images/items/`.
 
 `npm --prefix backend run reset` borra la base y deja el administrador y cuatro categorías: Libros, Útiles escolares, Ropa y Muebles. Lo mismo se crea solo cuando la API arranca en tu equipo con una base vacía.
 

@@ -34,21 +34,21 @@ const USER_EXAMPLE = {
   isMainAdmin: false,
   status: 'Activo',
   memberSince: '2026-07-01',
-  stats: { publications: 5, requests: 3 },
+  stats: { publications: 3, requests: 3 },
 };
 
 const ITEM_EXAMPLE = {
   id: '1',
-  title: 'Cálculo de una variable, Stewart',
-  category: 'Libros',
-  condition: 'Usado',
+  title: 'Control inalámbrico de Xbox',
+  category: 'Tecnología',
+  condition: 'Como nuevo',
   location: 'Chapinero',
   description: [
-    'Séptima edición, en español. Tiene subrayados a lápiz en los primeros tres capítulos y la pasta está completa.',
-    'El libro está en buen estado general. Ideal para estudiantes de ingeniería o ciencias exactas.',
+    'Control inalámbrico de Xbox en color blanco. Todos los botones y las palancas responden bien.',
+    'Lo entrego porque ya no tengo la consola. Funciona también en un computador con Bluetooth.',
   ],
-  images: ['/images/items/calculo.jpg', '/images/items/calculo-2.jpg'],
-  image: '/images/items/calculo.jpg',
+  images: ['/images/items/control.jpg', '/images/items/control-2.jpg'],
+  image: '/images/items/control.jpg',
   status: 'Disponible',
   createdAt: '2026-11-07T09:30:00-05:00',
   owner: { id: 'o1', name: 'Víctor Díaz', location: 'Chapinero, Bogotá', photo: null },
@@ -57,16 +57,16 @@ const ITEM_EXAMPLE = {
 
 const MY_REQUEST_EXAMPLE = {
   id: '2',
-  itemId: '7',
-  title: 'Física universitaria, Sears Zemansky',
-  image: '/images/items/item-7.jpg',
+  itemId: '6',
+  title: 'Camiseta de Real Cartagena',
+  image: '/images/items/camiseta-cartagena.jpg',
   type: 'Intercambio',
   counterpart: 'Daniela León',
   date: '2026-11-04',
   status: 'Aceptada',
   note: 'Tu solicitud fue aceptada. Contacta al miembro para coordinar la entrega.',
-  message: 'Te puedo dar mi set de lápices de dibujo técnico, están nuevos.',
-  offeredTitle: 'Set de lápices de dibujo técnico',
+  message: 'Te puedo dar mi camiseta de Colombia, está como nueva.',
+  offeredTitle: 'Camiseta de Colombia, 100 años',
   acceptedAt: '2026-11-06',
   contact: {
     name: 'Daniela León',
@@ -82,17 +82,17 @@ const MY_REQUEST_EXAMPLE = {
 const RECEIVED_EXAMPLE = {
   id: 'rr1',
   itemId: 'm1',
-  itemTitle: 'Cálculo de una variable, Stewart',
-  itemImage: '/images/items/calculo.jpg',
+  itemTitle: 'Camiseta de Colombia, 100 años',
+  itemImage: '/images/items/camiseta-colombia.jpg',
   requester: { id: 'u1', name: 'Laura Pérez', photo: null },
   type: 'Donación',
   offeredTitle: null,
   status: 'Pendiente',
-  message: 'Lo necesito para el curso de este semestre, puedo recogerlo cuando te sirva.',
+  message: 'Me gustaría tenerla para ver los partidos, puedo recogerla cuando te sirva.',
   date: '2026-09-06',
 };
 
-const CATEGORY_EXAMPLE = { id: 'c1', name: 'Libros', status: 'Activa', articleCount: 5 };
+const CATEGORY_EXAMPLE = { id: 'c1', name: 'Tecnología', status: 'Activa', articleCount: 4 };
 const ADMIN_USER_EXAMPLE = {
   id: 'u3', name: 'Sara Mora', email: 'sara@correo.com',
   location: 'Usaquén', publications: 0, role: 'user', isMainAdmin: false, status: 'Activo', registeredAt: '2026-09-03',
@@ -596,7 +596,7 @@ const paths = {
         + 'El total sin paginar va en el encabezado **X-Total-Count**.',
       security: OPTIONAL_AUTH,
       parameters: [
-        { name: 'q', in: 'query', description: 'Busca en título y descripción (sin importar tildes)', schema: { type: 'string' }, example: 'calculo' },
+        { name: 'q', in: 'query', description: 'Busca en título y descripción (sin importar tildes)', schema: { type: 'string' }, example: 'maquina' },
         { name: 'category', in: 'query', description: 'Nombre de la categoría', schema: { type: 'string' } },
         {
           name: 'condition', in: 'query', description: 'Uno o varios estados',
@@ -657,12 +657,12 @@ const paths = {
       security: AUTH,
       parameters: [idParam('Id del artículo (m1 es de Ana en los datos de prueba)', 'm1')],
       requestBody: body(ref('ItemInput'), {
-        title: 'Cálculo de una variable, Stewart (7.ª edición)',
-        category: 'Libros',
-        condition: 'Usado',
+        title: 'Camiseta de Colombia, 100 años (talla M)',
+        category: 'Ropa',
+        condition: 'Como nuevo',
         description: 'Artículo en buen estado, listo para entregar a quien lo necesite.',
         location: 'Chapinero',
-        photos: ['/images/items/calculo.jpg', PNG],
+        photos: ['/images/items/camiseta-colombia.jpg', PNG],
       }),
       responses: { 200: ok('Artículo actualizado', ref('Item')), ...errors(400, 401, 403, 404, 409) },
     },
@@ -699,16 +699,16 @@ const paths = {
           value: {
             itemId: '3',
             type: 'Donación',
-            message: 'Hola, me serviría mucho para mis clases de estadística.',
+            message: 'Hola, me gustaría mucho para escribir cartas. La cuidaría bien.',
           },
         },
         intercambio: {
-          summary: 'Intercambio (Ana ofrece su chaqueta)',
+          summary: 'Intercambio (Ana ofrece su camiseta)',
           value: {
-            itemId: '8',
+            itemId: '2',
             type: 'Intercambio',
-            offeredItemId: 'm4',
-            message: 'Te ofrezco mi chaqueta impermeable a cambio del libro.',
+            offeredItemId: 'm1',
+            message: 'Te ofrezco mi camiseta de Colombia a cambio del ajedrez.',
           },
         },
       }),
@@ -784,7 +784,7 @@ const paths = {
       description: 'El nuevo nombre se refleja en todos los artículos de la categoría.',
       security: AUTH,
       parameters: [idParam('Id de la categoría', 'c4')],
-      requestBody: body(ref('CategoryInput'), { name: 'Muebles y decoración' }),
+      requestBody: body(ref('CategoryInput'), { name: 'Libros y revistas' }),
       responses: { 200: ok('Categoría actualizada', ref('Category')), ...errors(400, 401, 403, 404, 409) },
     },
   },
