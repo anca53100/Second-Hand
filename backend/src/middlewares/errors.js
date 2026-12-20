@@ -4,6 +4,7 @@ export function notFound(req, res) {
   res.status(404).json({ message: `No existe la ruta ${req.method} ${req.originalUrl}` });
 }
 
+// Convierte cualquier error en un JSON con un mensaje que la interfaz puede mostrar.
 export function errorHandler(err, req, res, next) {
   if (err instanceof HttpError) {
     return res.status(err.status).json({ message: err.message, ...(err.errors && { errors: err.errors }) });
@@ -15,6 +16,7 @@ export function errorHandler(err, req, res, next) {
     return res.status(413).json({ message: 'La petición es demasiado grande. Usa imágenes más livianas o menos fotos.' });
   }
 
+  // 11000: MongoDB rechazó un valor repetido en un índice único.
   if (err.code === 11000) {
     return res.status(409).json({ message: 'Ya existe un registro con esos datos.' });
   }

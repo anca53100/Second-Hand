@@ -1,5 +1,4 @@
-# Evita que `vercel` (CLI) suba archivos locales al desplegar.
-# Las variables de producción se configuran en Vercel (Settings → Environment Variables).
+# Lo que la CLI de Vercel no debe subir desde esta carpeta.
 .env
 .env.*
 **/.env

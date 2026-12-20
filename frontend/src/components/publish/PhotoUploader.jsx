@@ -11,6 +11,7 @@ function hintFor(count) {
   return `${count} de ${MAX_PHOTOS} fotos. Elige una miniatura para usarla de portada.`;
 }
 
+// Agrega, ordena y quita fotos. La primera es la portada.
 export default function PhotoUploader({ value, onChange, error }) {
   const inputRef = useRef(null);
   const [dragging, setDragging] = useState(false);

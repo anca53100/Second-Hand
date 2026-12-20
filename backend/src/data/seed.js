@@ -1,8 +1,10 @@
 import { Category, Item, models, Request, User } from '../models/index.js';
 
 const DAY = 24 * 60 * 60 * 1000;
+// Fecha en hora de Bogotá.
 const bogota = (date, time = '12:00') => new Date(`${date}T${time}:00-05:00`);
 
+// Carga los datos de prueba. Antes borra todo lo que haya en la base.
 export async function seedDatabase({ adminPassword, userPassword, now = Date.now() }) {
   const daysAgo = (d) => new Date(now - d * DAY);
   await Promise.all(models.map((Model) => Model.deleteMany({})));

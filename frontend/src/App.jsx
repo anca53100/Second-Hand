@@ -32,6 +32,7 @@ export default function App() {
       <Route path="/recuperar-contrasena" element={<ForgotPasswordPage />} />
       <Route path="/restablecer-contrasena/:token" element={<ResetPasswordPage />} />
 
+      {/* Desde aquí hace falta iniciar sesión. */}
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/explorar" element={<ExplorePage />} />
@@ -44,6 +45,7 @@ export default function App() {
           <Route path="/mis-solicitudes/:id/contacto" element={<ContactProfilePage />} />
           <Route path="/perfil" element={<ProfilePage />} />
 
+          {/* Solo administradores. */}
           <Route element={<RoleRoute role="admin" />}>
             <Route path="/admin" element={<AdminDashboardPage />} />
             <Route path="/admin/usuarios" element={<AdminUsersPage />} />

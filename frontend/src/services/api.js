@@ -1,3 +1,4 @@
+// En producción la API está en el mismo dominio, en /api.
 const DEFAULT_API_URL = import.meta.env.DEV ? 'http://localhost:3000/api' : '/api';
 export const API_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/+$/, '');
 
@@ -57,12 +58,14 @@ export async function apiFetch(path, { method = 'GET', body, query } = {}) {
   }
 
   if (!response.ok) {
+    // Sesión vencida: AuthContext escucha este evento y la cierra.
     if (response.status === 401 && token) window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
     throw new ApiError(response.status, data?.message || 'Ocurrió un error. Intenta de nuevo.', data?.errors);
   }
   return data;
 }
 
+// Un 404 devuelve null, para que la página muestre su propio mensaje.
 export async function fetchOrNull(path) {
   try {
     return await apiFetch(path);

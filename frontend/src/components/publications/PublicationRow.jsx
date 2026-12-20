@@ -7,6 +7,7 @@ const STATUS_VARIANT = { Disponible: 'green', 'En proceso': 'yellow', Inactivo: 
 export default function PublicationRow({ item, onToggle, busy }) {
   const { id, title, category, createdAt, status, image } = item;
   const editable = status !== 'Entregado';
+  // Con una entrega en proceso no se puede inactivar.
   const canToggle = status === 'Disponible' || status === 'Inactivo';
 
   return (

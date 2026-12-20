@@ -41,6 +41,7 @@ function RequestForm({ item }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { data: myItems } = useAsync(getMyItems);
+  // A cambio solo se puede ofrecer lo que está disponible.
   const offerable = (myItems ?? []).filter((i) => i.status === 'Disponible');
   const ownerFirstName = item.owner.name.split(' ')[0];
 

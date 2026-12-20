@@ -8,6 +8,7 @@ const router = Router();
 
 router.get('/', optionalAuth, listItems);
 
+// Va antes de /:id para que «mine» no se lea como un id.
 router.get('/mine', requireAuth, listMyItems);
 router.get('/:id', optionalAuth, getItem);
 router.post('/', requireAuth, createItem);

@@ -6,6 +6,7 @@ import useAsync from '../hooks/useAsync.js';
 import { getRequestById } from '../services/requestsService.js';
 import { formatMonthYear } from '../utils/format.js';
 
+// Contacto de quien aceptó la solicitud. La API no lo envía antes de aceptarla.
 export default function ContactProfilePage() {
   const { id } = useParams();
   const { data: request, loading, error } = useAsync(() => getRequestById(id), [id]);

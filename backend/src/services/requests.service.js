@@ -6,6 +6,7 @@ import {
   MY_REQUEST_POPULATE, RECEIVED_REQUEST_POPULATE, serializeMyRequest, serializeReceivedRequest,
 } from '../utils/serializers.js';
 
+// A qué estado puede pasar una solicitud, según quién la cambia.
 const TRANSITIONS = {
   owner: {
     Pendiente: ['Aceptada', 'Rechazada'],
@@ -18,6 +19,7 @@ const TRANSITIONS = {
   },
 };
 
+// Cómo cambia el artículo cuando cambia su solicitud.
 const ITEM_CHANGES = {
   'Pendiente>Aceptada': { from: 'Disponible', to: 'En proceso' },
   'Aceptada>Pendiente': { from: 'En proceso', to: 'Disponible' },
@@ -134,6 +136,7 @@ export async function updateRequestStatus(id, body, user) {
 
   const itemChange = ITEM_CHANGES[`${previous}>${next}`];
   let itemChanged = false;
+  // Primero se reserva el artículo: así no se aceptan dos solicitudes a la vez.
   if (itemChange) {
     const result = await Item.updateOne({ _id: request.itemId, status: itemChange.from }, { status: itemChange.to });
     itemChanged = result.modifiedCount > 0;
@@ -149,11 +152,13 @@ export async function updateRequestStatus(id, body, user) {
     { returnDocument: 'after' },
   ).populate(role === 'owner' ? RECEIVED_REQUEST_POPULATE : MY_REQUEST_POPULATE);
 
+  // Otra respuesta llegó antes: el artículo vuelve a como estaba.
   if (!updated) {
     if (itemChanged) await Item.updateOne({ _id: request.itemId, status: itemChange.to }, { status: itemChange.from });
     throw new HttpError(409, 'La solicitud cambió mientras respondías. Recarga la página e intenta de nuevo.');
   }
 
+  // Al entregar, las demás solicitudes pendientes quedan rechazadas.
   if (next === 'Entregada') {
     await Request.updateMany({ itemId: request.itemId, status: 'Pendiente' }, { status: 'Rechazada' });
   }

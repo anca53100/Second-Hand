@@ -16,6 +16,7 @@ const userSchema = createSchema({
   instagram: { type: String, default: '' },
   role: { type: String, enum: ROLES, default: 'user', index: true },
   status: { type: String, enum: USER_STATUS, default: 'Activo' },
+  // Del enlace de recuperación solo se guarda el hash, nunca el token.
   passwordResetHash: { type: String, default: null, index: true },
   passwordResetExpires: { type: Date, default: null },
   passwordResetRequestedAt: { type: Date, default: null },

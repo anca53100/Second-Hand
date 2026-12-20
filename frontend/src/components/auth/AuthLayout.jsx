@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import AuthBrand from './AuthBrand.jsx';
 
+// Páginas de cuenta: la marca a un lado y el formulario al otro; en el celular, una sola columna.
 export default function AuthLayout({ tagline, mobileTagline, description, title, subtitle, mobileNote, children }) {
   return (
     <div className="auth">

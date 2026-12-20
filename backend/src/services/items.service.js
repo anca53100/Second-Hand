@@ -28,7 +28,9 @@ async function readItemInput(body = {}, current) {
   const photos = [...new Set([body.photos ?? []].flat().filter((p) => typeof p === 'string' && p !== ''))];
 
   const category = categoryName ? await Category.findByName(categoryName) : null;
+  // Al editar se conserva la categoría actual aunque ya esté inactiva.
   const keepsCurrentCategory = current && category && current.categoryId === category.id;
+  // Las fotos que el artículo ya tenía no se validan otra vez.
   const newPhotos = photos.filter((p) => !current?.images.includes(p));
 
   let categoryError = '';
@@ -77,6 +79,7 @@ export async function listItems(query, viewer) {
     ? null
     : [query.condition].flat().flatMap((c) => String(c).split(',')).map((c) => c.trim());
 
+  // Explorar solo muestra artículos disponibles de cuentas activas.
   const filter = { status: 'Disponible', ownerId: { $nin: await User.distinct('_id', { status: 'Inactivo' }) } };
   if (q) filter.searchText = { $regex: escapeRegex(q) };
   if (categoryName) {
@@ -90,6 +93,7 @@ export async function listItems(query, viewer) {
   const limit = Math.min(Math.max(Number.parseInt(query.limit, 10) || 0, 0), 100);
   const page = Math.max(Number.parseInt(query.page, 10) || 1, 1);
 
+  // La lista lleva solo la portada; las demás fotos llegan en el detalle.
   const find = Item.find(filter, { images: { $slice: 1 } }).sort(SORTS[sort]).populate(ITEM_POPULATE);
   if (sort === 'title') find.collation(SPANISH);
   if (limit) find.skip((page - 1) * limit).limit(limit);
@@ -109,6 +113,7 @@ export async function listMyItems(user) {
 export async function getItem(id, viewer) {
   const item = await findItem(id);
   const isOwner = viewer && item.ownerId === viewer.id;
+  // Lo inactivo solo lo ven el dueño y los administradores.
   const hidden = item.status === 'Inactivo' || item.owner?.status === 'Inactivo';
   if (hidden && !isOwner && viewer?.role !== 'admin') {
     throw new HttpError(404, 'No encontramos el artículo.');
@@ -141,6 +146,7 @@ export async function setItemStatus(id, body, user) {
 
   const item = await findItem(id);
   assertOwner(item, user);
+  // El filtro por estado evita pisar una solicitud aceptada en ese mismo momento.
   const updated = await Item.findOneAndUpdate(
     { _id: item.id, status: { $in: ['Disponible', 'Inactivo'] } },
     { status },

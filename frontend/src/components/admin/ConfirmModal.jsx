@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+// Ventana de confirmación. Se cierra con Esc o al hacer clic afuera.
 export default function ConfirmModal({
   title, children, confirmLabel, cancelLabel = 'Cancelar', busyLabel = 'Guardando…',
   busy, error, danger = false, autoFocusCancel = true, onConfirm, onClose,

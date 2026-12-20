@@ -16,6 +16,7 @@ export default function useReceivedRequests() {
     return () => { active = false; };
   }, []);
 
+  // Con quiet, el error lo muestra la ventana de confirmación y no la lista.
   const run = async (id, action, { quiet = false } = {}) => {
     setBusyId(id);
     setError(null);
@@ -34,6 +35,7 @@ export default function useReceivedRequests() {
     const updated = await respondToRequest(id, status);
     setItems((list) => list.map((r) => {
       if (r.id === id) return updated;
+      // Al entregar, la API rechaza las demás pendientes; aquí se refleja sin recargar.
       if (status === 'Entregada' && r.itemId === updated.itemId && r.status === 'Pendiente') return { ...r, status: 'Rechazada' };
       return r;
     }));

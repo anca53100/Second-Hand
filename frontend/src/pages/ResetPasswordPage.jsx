@@ -5,6 +5,7 @@ import useForm from '../hooks/useForm.js';
 import { validatePassword } from '../utils/validators.js';
 import { resetPassword } from '../services/authService.js';
 
+// Se abre desde el enlace del correo; el token va en la dirección.
 export default function ResetPasswordPage() {
   const { token } = useParams();
   const navigate = useNavigate();

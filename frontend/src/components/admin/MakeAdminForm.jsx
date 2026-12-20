@@ -4,6 +4,7 @@ import { findUserByEmail } from '../../services/usersService.js';
 import { formatDate } from '../../utils/format.js';
 import { validateEmail } from '../../utils/validators.js';
 
+// Busca la cuenta por correo y pide confirmar antes de darle permisos.
 export default function MakeAdminForm({ me, onPromote }) {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState(null);

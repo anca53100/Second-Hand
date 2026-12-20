@@ -11,6 +11,7 @@ import { serializeMe } from '../utils/serializers.js';
 import { isEmail, phoneDigits } from '../utils/text.js';
 
 const RESET_MINUTES = 60;
+// Espera mínima entre dos correos de recuperación para la misma cuenta.
 const RESET_COOLDOWN_MS = 60_000;
 const hashToken = (token) => createHash('sha256').update(token).digest('hex');
 
@@ -40,6 +41,7 @@ export async function register(body = {}) {
   try {
     user = await User.create(data);
   } catch (error) {
+    // Otra petición registró el mismo correo al mismo tiempo.
     if (error.code === 11000) throw conflict;
     throw error;
   }
@@ -96,6 +98,7 @@ export async function requestPasswordReset(body = {}) {
   try {
     ({ sent } = await sendMail({ to: user.email, ...passwordResetEmail({ name: user.name, link, minutes: RESET_MINUTES }) }));
   } catch (error) {
+    // Si el correo no salió, se descarta el enlace para poder pedir otro de inmediato.
     Object.assign(user, { passwordResetHash: null, passwordResetExpires: null, passwordResetRequestedAt: null });
     await user.save();
     throw error;

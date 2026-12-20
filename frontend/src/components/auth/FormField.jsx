@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+// Etiqueta, control y mensaje de error. En las contraseñas agrega el botón para mostrarla.
 export default function FormField({ id, label, error, as = 'input', type, children, ...props }) {
   const [showPassword, setShowPassword] = useState(false);
   const Control = as;
@@ -43,6 +44,7 @@ export default function FormField({ id, label, error, as = 'input', type, childr
   );
 }
 
+// Iconos de Lucide (licencia ISC, ver docs/licencias/Lucide.txt).
 function EyeIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"

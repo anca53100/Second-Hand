@@ -16,6 +16,7 @@ async function userFromToken(token) {
     return null;
   }
   const user = await User.findById(payload.sub);
+  // Cambiar la contraseña cierra las sesiones que ya estaban abiertas.
   if (user?.passwordChangedAt && payload.iat < Math.floor(user.passwordChangedAt.getTime() / 1000)) return null;
   return user;
 }
@@ -32,6 +33,7 @@ export async function requireAuth(req, res, next) {
   next();
 }
 
+// Para rutas públicas que responden algo más cuando hay sesión.
 export async function optionalAuth(req, res, next) {
   const token = readToken(req);
   const user = token ? await userFromToken(token) : null;

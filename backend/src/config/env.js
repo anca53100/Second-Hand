@@ -3,8 +3,10 @@ import { fileURLToPath } from 'node:url';
 try {
   process.loadEnvFile(fileURLToPath(new URL('../../.env', import.meta.url)));
 } catch {
+  // Sin .env (por ejemplo, en Vercel) se usan las variables del sistema.
 }
 
+// Dirección del sitio que va en los enlaces de los correos.
 function appUrl() {
   const url = process.env.APP_URL
     || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
@@ -33,6 +35,7 @@ export const env = {
     host: process.env.SMTP_HOST || '',
     port: Number(process.env.SMTP_PORT) || 465,
     user: process.env.SMTP_USER || '',
+    // Google muestra la contraseña de aplicación con espacios; aquí se quitan.
     pass: (process.env.SMTP_PASS || '').replace(/\s+/g, ''),
   },
   mailFrom: process.env.MAIL_FROM || '',

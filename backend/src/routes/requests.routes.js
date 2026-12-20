@@ -10,6 +10,7 @@ router.use(requireAuth);
 
 router.get('/', listMyRequests);
 router.post('/', createRequest);
+// Va antes de /:id para que «received» no se lea como un id.
 router.get('/received', listReceivedRequests);
 router.get('/:id', getMyRequest);
 router.patch('/:id', updateRequestStatus);

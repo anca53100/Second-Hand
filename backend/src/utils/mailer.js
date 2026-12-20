@@ -6,6 +6,7 @@ let transporter = null;
 
 export const mailConfigured = () => Boolean(env.smtp.host && env.smtp.user && env.smtp.pass);
 
+// Sin SMTP, en local el correo se imprime en la terminal; en Vercel responde 503.
 export async function sendMail({ to, subject, text, html }) {
   if (!mailConfigured()) {
     if (process.env.VERCEL) {

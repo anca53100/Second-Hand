@@ -1,3 +1,4 @@
+// Error con código HTTP. «errors» lleva el mensaje de cada campo del formulario.
 export class HttpError extends Error {
   constructor(status, message, errors) {
     super(message);
@@ -6,6 +7,7 @@ export class HttpError extends Error {
   }
 }
 
+// Recibe { campo: mensaje } y responde 400 si alguno trae texto.
 export function throwIfErrors(errors) {
   const found = Object.fromEntries(Object.entries(errors).filter(([, message]) => message));
   const messages = Object.values(found);

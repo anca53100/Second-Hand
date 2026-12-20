@@ -4,6 +4,7 @@ import { SESSION_KEY, UNAUTHORIZED_EVENT } from '../services/api.js';
 
 const AuthContext = createContext(null);
 
+// La sesión queda en el navegador para mantenerla al recargar.
 function loadSession() {
   try {
     const data = JSON.parse(localStorage.getItem(SESSION_KEY));
@@ -36,10 +37,12 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
+    // api.js avisa con este evento cuando el token ya no sirve.
     window.addEventListener(UNAUTHORIZED_EVENT, logout);
     return () => window.removeEventListener(UNAUTHORIZED_EVENT, logout);
   }, [logout]);
 
+  // Al abrir la app trae la cuenta de nuevo, por si cambió su rol o su estado.
   const refreshUser = useCallback(async () => {
     if (!loadSession()) return;
     try {

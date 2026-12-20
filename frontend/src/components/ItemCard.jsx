@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Chip from './Chip.jsx';
 
+// Con «to», toda la tarjeta es un enlace.
 export default function ItemCard({ item, to }) {
   const { title, category, condition, location, image } = item;
   return (

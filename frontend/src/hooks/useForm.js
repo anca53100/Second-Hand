@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+// Valores, validación y envío de un formulario. Los errores de la API se muestran en su campo.
 export default function useForm(initialValues, validate, onSubmit) {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});

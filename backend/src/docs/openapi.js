@@ -1,3 +1,4 @@
+// Especificación que muestra Swagger en /api/docs. Se escribe a mano: hay que actualizarla con cada ruta.
 import {
   CATEGORY_STATUS, CONDITIONS, ITEM_STATUS, LOCALITIES, REQUEST_STATUS, REQUEST_TYPES, ROLES, USER_STATUS,
 } from '../constants.js';
@@ -17,6 +18,7 @@ const idParam = (description, example) => ({
 const AUTH = [{ bearerAuth: [] }];
 const OPTIONAL_AUTH = [{}, { bearerAuth: [] }];
 
+// Imagen de 1×1 para probar las rutas que reciben fotos.
 const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
 const USER_EXAMPLE = {

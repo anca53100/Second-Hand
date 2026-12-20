@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+// Carga datos y devuelve { data, loading, error }. Ignora la respuesta si la página ya cambió.
 export default function useAsync(asyncFn, deps = []) {
   const [state, setState] = useState({ data: null, loading: true, error: null });
 
