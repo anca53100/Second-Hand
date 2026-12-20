@@ -96,7 +96,8 @@ export async function seedDatabase({ adminPassword, userPassword, now = Date.now
   const requestedOwners = { 4: 'u6', 7: 'u5', 17: 'u4' };
 
   await Item.create(itemRows.map(([id, title, category, condition, location, days, description], i) => {
-    const base = firstImages[id] ?? `item-${id}`;
+    // Solo los cuatro primeros tienen una segunda imagen.
+    const photos = firstImages[id] ? [firstImages[id], `${firstImages[id]}-2`] : [`item-${id}`];
     return {
       _id: id,
       title,
@@ -104,7 +105,7 @@ export async function seedDatabase({ adminPassword, userPassword, now = Date.now
       condition,
       location,
       description,
-      images: [`/images/items/${base}.jpg`, `/images/items/${base}-2.jpg`],
+      images: photos.map((name) => `/images/items/${name}.jpg`),
       status: id === '7' ? 'En proceso' : 'Disponible',
       ownerId: requestedOwners[id] ?? owners[i % owners.length],
       createdAt: daysAgo(days),
