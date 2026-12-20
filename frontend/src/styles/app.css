@@ -1,6 +1,7 @@
 .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
 .app-shell__main { flex: 1; background: var(--sh-bg-soft); }
 
+/* Menú principal */
 .app-nav { background: #fff; border-bottom: 1px solid var(--sh-border); position: sticky; top: 0; z-index: 20; }
 .app-nav__inner { display: flex; align-items: center; gap: 0.75rem; height: 58px; padding: 0 1rem; }
 .app-nav__burger {
@@ -58,6 +59,7 @@
   .app-nav__user { margin-left: 0; }
 }
 
+/* Explorar: filtros, tarjetas y paginación */
 .explore { padding-top: 1.5rem; padding-bottom: 3rem; }
 .explore__head h1 { font-size: 1.5rem; font-weight: 700; margin: 0; }
 .explore__head p { font-size: 0.8125rem; color: var(--sh-text-muted); margin: 0.25rem 0 1.25rem; }
@@ -100,6 +102,7 @@
 .pager__btn:disabled { opacity: 0.45; }
 .pager__gap { align-self: center; color: var(--sh-text-muted); padding: 0 0.25rem; }
 
+/* Detalle de un artículo */
 .detail { padding-top: 1.25rem; padding-bottom: 3rem; }
 .crumbs { font-size: 0.75rem; color: var(--sh-text-muted); margin-bottom: 1rem; }
 .crumbs a { color: var(--sh-text-muted); text-decoration: none; }
@@ -160,6 +163,7 @@
 
 .sh-chip--red { background: #f8dcd6; color: #8a2b1c; }
 
+/* Listas de publicaciones y solicitudes */
 .req-list { display: grid; gap: 0.75rem; }
 .req {
   display: grid; grid-template-columns: 64px 1fr; gap: 0.75rem 1rem; align-items: start;
@@ -182,6 +186,7 @@
   .req__note { display: none; }
 }
 
+/* Perfil y contacto */
 .profile-grid, .contact-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 992px) {
   .profile-grid, .contact-grid { grid-template-columns: 260px minmax(0, 1fr); align-items: start; }
@@ -266,6 +271,7 @@
 .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .form-actions .btn { width: 100%; }
 
+/* Publicar y editar */
 .publish-grid {
   display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr);
   grid-template-areas: 'photo' 'form' 'actions';
@@ -292,6 +298,7 @@
 .dropzone__preview { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
 @media (min-width: 768px) and (max-width: 991.98px) { .dropzone { min-height: 260px; } }
 .photo__hint { font-size: 0.75rem; color: var(--sh-text-muted); margin: 0.5rem 0 0; display: flex; justify-content: space-between; gap: 0.5rem; }
+/* Fotos: la portada ocupa cuatro espacios de la cuadrícula */
 .photos__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
 .photos.is-dragging .photos__grid { outline: 2px dashed var(--sh-green); outline-offset: 4px; border-radius: 10px; }
 .photos__tile { position: relative; aspect-ratio: 1; border-radius: 8px; background: var(--sh-chip-grey); }
@@ -320,6 +327,7 @@
 .photos__remove:focus-visible { outline-color: #fff; box-shadow: 0 0 0 4px var(--sh-green); }
 .photos__pick:disabled, .photos__add:disabled, .photos__remove:disabled { cursor: progress; opacity: 0.6; }
 
+/* Pedir un artículo */
 .request-grid {
   display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr);
   grid-template-areas: 'summary' 'form';
@@ -356,6 +364,7 @@
   .admin-right { margin-left: 0; }
 }
 
+/* Panel de administración */
 .stats { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 992px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .stat { background: #fff; border: 1px solid var(--sh-border); border-radius: var(--sh-radius); padding: 1rem; }
@@ -437,6 +446,7 @@
   .make-admin { flex: 0 1 360px; }
 }
 
+/* Ventanas */
 .modal-sh {
   position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem;
   background: rgba(20, 40, 32, 0.45);

@@ -9,11 +9,13 @@ import { localities } from '../../data/localities.js';
 import { required } from '../../utils/validators.js';
 import { createMyItem, updateMyItem } from '../../services/myItemsService.js';
 
+// Publica un artículo o, si recibe uno, lo edita.
 export default function ItemForm({ item }) {
   const isEdit = Boolean(item);
   const { user } = useAuth();
   const navigate = useNavigate();
   const activeCategories = useActiveCategories();
+  // Al editar se ofrece también la categoría actual, aunque esté inactiva.
   const categoryOptions = item && !activeCategories.includes(item.category)
     ? [item.category, ...activeCategories]
     : activeCategories;

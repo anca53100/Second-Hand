@@ -1,3 +1,4 @@
+// Arma cada respuesta campo por campo, para no exponer datos internos como la contraseña.
 import { ADMIN_EMAIL, CITY } from '../constants.js';
 import { toBogotaDate, toBogotaISO } from './dates.js';
 
@@ -86,6 +87,7 @@ const CANCEL_NOTES = {
   owner: 'El donante canceló la entrega.',
 };
 
+// Los datos de contacto solo se envían cuando la solicitud fue aceptada.
 const WITH_CONTACT = ['Aceptada', 'Entregada'];
 
 export function serializeMyRequest(request) {

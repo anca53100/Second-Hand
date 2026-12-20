@@ -1,3 +1,4 @@
+// Reduce la foto a 1000 px por lado y la convierte en JPG antes de subirla.
 export function resizeImage(file, maxSize = 1000, quality = 0.85) {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -9,6 +10,7 @@ export function resizeImage(file, maxSize = 1000, quality = 0.85) {
       canvas.width = Math.round(img.width * scale);
       canvas.height = Math.round(img.height * scale);
       const ctx = canvas.getContext('2d');
+      // El JPG no guarda transparencia: sin fondo, saldría negra.
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);

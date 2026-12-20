@@ -6,6 +6,7 @@ body {
 
 h1, h2, h3, h4 { font-family: var(--sh-font-heading); letter-spacing: -0.02em; }
 
+/* Botones de la marca sobre los de Bootstrap. */
 .btn-sh {
   --bs-btn-bg: var(--sh-green);
   --bs-btn-border-color: var(--sh-green);

@@ -9,6 +9,7 @@ export async function getUserStats(userId) {
   return { publications, requests };
 }
 
+// Cuenta los documentos de varios ids en una sola consulta.
 export async function countBy(Model, field, ids) {
   const rows = await Model.aggregate([
     { $match: { [field]: { $in: ids } } },

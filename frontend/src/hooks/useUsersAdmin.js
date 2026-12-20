@@ -16,6 +16,7 @@ export default function useUsersAdmin() {
     return () => { active = false; };
   }, []);
 
+  // Reemplaza la cuenta en la lista o la agrega si no estaba.
   const upsert = (updated) => setUsers((list) => (list.some((u) => u.id === updated.id)
     ? list.map((u) => (u.id === updated.id ? updated : u))
     : [updated, ...list]));

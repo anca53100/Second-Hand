@@ -61,6 +61,7 @@
 
 .auth-field__password { position: relative; }
 .auth-field__password .auth-field__control { padding-right: 3.25rem; }
+/* Oculta el ojo propio de Edge: el campo ya trae el suyo. */
 .auth-field__control::-ms-reveal { display: none; }
 .auth-field__toggle {
   position: absolute;

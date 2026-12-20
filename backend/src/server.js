@@ -1,3 +1,4 @@
+// Arranque local: conecta, crea los datos iniciales si la base está vacía y abre el puerto.
 import app from './app.js';
 import { connectDB, disconnectDB } from './config/db.js';
 import { env } from './config/env.js';
@@ -33,6 +34,7 @@ const server = app.listen(env.port, (error) => {
   console.log(`Administrador: ${ADMIN_EMAIL} (su contraseña es el valor de SEED_ADMIN_PASSWORD en backend/.env)`);
 });
 
+// Al cerrar, termina las peticiones en curso y se desconecta de MongoDB.
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.once(signal, () => {
     server.close(async () => {

@@ -1,6 +1,7 @@
 import ItemCard from './ItemCard.jsx';
 import useRecentItems from '../hooks/useRecentItems.js';
 
+// Los cuatro artículos más recientes. Sin sesión, la tarjeta lleva a crear la cuenta.
 export default function ItemGrid() {
   const { items, loading, error } = useRecentItems();
 

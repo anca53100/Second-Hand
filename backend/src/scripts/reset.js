@@ -1,3 +1,4 @@
+// npm run reset: vacía la base y deja la cuenta de administrador y las categorías.
 import { connectDB, disconnectDB } from '../config/db.js';
 import { env } from '../config/env.js';
 import { ADMIN_EMAIL, resetDatabase } from '../data/initial.js';

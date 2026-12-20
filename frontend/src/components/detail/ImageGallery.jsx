@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+// Foto principal y miniaturas. Las que no cargan se quitan.
 export default function ImageGallery({ images, title }) {
   const [selected, setSelected] = useState(0);
   const [broken, setBroken] = useState([]);

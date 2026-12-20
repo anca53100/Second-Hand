@@ -28,6 +28,7 @@ async function findCategory(id) {
   return category;
 }
 
+// El índice único cubre dos altas simultáneas con el mismo nombre.
 async function save(category) {
   try {
     return await category.save();

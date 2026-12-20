@@ -1,8 +1,10 @@
 import { Category, Item, models, Request, User } from '../models/index.js';
 
 const DAY = 24 * 60 * 60 * 1000;
+// Fecha en hora de Bogotá.
 const bogota = (date, time = '12:00') => new Date(`${date}T${time}:00-05:00`);
 
+// Carga los datos de prueba. Antes borra todo lo que haya en la base.
 export async function seedDatabase({ adminPassword, userPassword, now = Date.now() }) {
   const daysAgo = (d) => new Date(now - d * DAY);
   await Promise.all(models.map((Model) => Model.deleteMany({})));
@@ -94,7 +96,8 @@ export async function seedDatabase({ adminPassword, userPassword, now = Date.now
   const requestedOwners = { 4: 'u6', 7: 'u5', 17: 'u4' };
 
   await Item.create(itemRows.map(([id, title, category, condition, location, days, description], i) => {
-    const base = firstImages[id] ?? `item-${id}`;
+    // Solo los cuatro primeros tienen una segunda imagen.
+    const photos = firstImages[id] ? [firstImages[id], `${firstImages[id]}-2`] : [`item-${id}`];
     return {
       _id: id,
       title,
@@ -102,7 +105,7 @@ export async function seedDatabase({ adminPassword, userPassword, now = Date.now
       condition,
       location,
       description,
-      images: [`/images/items/${base}.jpg`, `/images/items/${base}-2.jpg`],
+      images: photos.map((name) => `/images/items/${name}.jpg`),
       status: id === '7' ? 'En proceso' : 'Disponible',
       ownerId: requestedOwners[id] ?? owners[i % owners.length],
       createdAt: daysAgo(days),

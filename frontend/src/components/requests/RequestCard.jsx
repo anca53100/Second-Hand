@@ -4,6 +4,7 @@ import { formatDay } from '../../utils/format.js';
 
 const STATUS_VARIANT = { Pendiente: 'yellow', Aceptada: 'green', Rechazada: 'red', Cancelada: 'grey', Entregada: 'green' };
 const CANCELLABLE = ['Pendiente', 'Aceptada'];
+// Solo estos estados muestran el botón «Ver contacto».
 const WITH_CONTACT = ['Aceptada', 'Entregada'];
 
 export default function RequestCard({ request, onCancel }) {

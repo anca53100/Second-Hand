@@ -14,6 +14,7 @@ export function getInitials(name = '') {
 export const normalize = (text) =>
   String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+// Muestra la primera página, la última y las vecinas, con «…» en los saltos.
 export function getPageNumbers(page, total) {
   if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
   const pages = new Set([1, total, page - 1, page, page + 1]);
@@ -24,6 +25,7 @@ export function getPageNumbers(page, total) {
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
   'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
+// Lee la fecha del texto para que la zona horaria no corra el día.
 const splitDate = (iso) => String(iso).slice(0, 10).split('-').map(Number);
 
 export function formatDay(iso) {

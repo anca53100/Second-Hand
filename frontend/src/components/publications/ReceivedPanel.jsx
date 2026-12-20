@@ -5,6 +5,7 @@ import useReceivedRequests from '../../hooks/useReceivedRequests.js';
 
 const othersText = (count) => (count === 1 ? 'La otra solicitud pendiente' : `Las otras ${count} solicitudes pendientes`);
 
+// Textos de las acciones que piden confirmación.
 const CONFIRMS = {
   Aceptada: {
     title: '¿Aceptar esta solicitud?',

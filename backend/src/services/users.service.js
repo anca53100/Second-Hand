@@ -66,6 +66,7 @@ export async function deactivateMe(user, body = {}) {
   await user.save();
 }
 
+// Con email busca una sola cuenta; con limit trae las más recientes.
 export async function listUsers(query = {}) {
   const limit = Number.parseInt(query.limit, 10);
   const filter = query.email === undefined ? {} : { email: String(query.email).trim().toLowerCase() };
@@ -77,6 +78,7 @@ export async function listUsers(query = {}) {
   return users.map((user) => serializeUserForAdmin(user, publications.get(user.id)));
 }
 
+// Desde el panel nadie cambia su propia cuenta ni la del administrador principal.
 async function findManageableUser(id, actor, messages) {
   const user = await User.findById(String(id));
   if (!user) throw new HttpError(404, 'No encontramos al usuario.');

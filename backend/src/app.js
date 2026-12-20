@@ -10,6 +10,7 @@ import apiRoutes from './routes/index.js';
 
 const app = express();
 
+// En Vercel los archivos de Swagger UI no viajan con la función; se cargan desde un CDN.
 const SWAGGER_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.34.1';
 const swaggerAssets = process.env.VERCEL
   ? {
@@ -20,8 +21,10 @@ const swaggerAssets = process.env.VERCEL
 
 app.use(logger);
 
+// Sin exponerla, el navegador no puede leer la cabecera X-Total-Count.
 app.use(cors({ origin: env.corsOrigins, exposedHeaders: ['X-Total-Count'] }));
 
+// Las fotos llegan en base64 dentro del JSON; por eso el límite es alto.
 app.use(express.json({ limit: '8mb' }));
 
 app.get('/', (req, res) => res.redirect('/api/docs'));
@@ -36,6 +39,7 @@ app.use(
   })
 );
 
+// En Vercel no corre server.js: la conexión se abre con la primera petición y se reutiliza.
 app.use('/api', async (req, res, next) => {
   await connectDB();
   next();

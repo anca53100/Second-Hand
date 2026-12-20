@@ -1,3 +1,4 @@
+// npm run seed: vacía la base y carga los datos de prueba.
 import { connectDB, disconnectDB } from '../config/db.js';
 import { env } from '../config/env.js';
 import { seedDatabase } from '../data/seed.js';

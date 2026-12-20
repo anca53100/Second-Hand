@@ -9,6 +9,7 @@ const categorySchema = createSchema({
   status: { type: String, enum: CATEGORY_STATUS, default: 'Activa' },
 });
 
+// nameKey evita repetidos como «Libros» y «LIBROS».
 categorySchema.pre('validate', function setNameKey() {
   this.nameKey = normalize(this.name);
 });

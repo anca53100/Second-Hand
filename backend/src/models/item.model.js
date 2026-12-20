@@ -15,6 +15,7 @@ const itemSchema = createSchema({
   searchText: { type: String, default: '' },
 });
 
+// Copia sin tildes ni mayúsculas, para que «calculo» encuentre «Cálculo».
 itemSchema.pre('validate', function setSearchText() {
   this.searchText = normalize(`${this.title} ${this.description.join(' ')}`);
 });

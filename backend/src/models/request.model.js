@@ -8,11 +8,13 @@ const requestSchema = createSchema({
   ownerId: { type: String, required: true },
   type: { type: String, enum: REQUEST_TYPES, required: true },
   offeredItemId: { type: String, default: null },
+  // Se guarda aparte por si el artículo ofrecido cambia de título.
   offeredTitle: { type: String, default: null },
   message: { type: String, default: '' },
   status: { type: String, enum: REQUEST_STATUS, default: 'Pendiente' },
   acceptedAt: { type: Date, default: null },
   cancelledBy: { type: String, enum: REQUEST_ROLES, default: null },
+  // Al eliminarla, solo se oculta para el dueño; quien la pidió la sigue viendo.
   hiddenForOwner: { type: Boolean, default: false },
 });
 

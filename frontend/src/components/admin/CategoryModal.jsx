@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import FormField from '../auth/FormField.jsx';
 import useForm from '../../hooks/useForm.js';
 
+// Crea una categoría o, si recibe una, la edita.
 export default function CategoryModal({ category, onSave, onClose }) {
   const isEdit = Boolean(category);
 

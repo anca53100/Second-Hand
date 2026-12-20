@@ -14,6 +14,7 @@ export default function AppNavbar() {
   const userRef = useRef(null);
 
   useEffect(() => {
+    // Cierra el menú del avatar al hacer clic afuera.
     const onClick = (e) => {
       if (userRef.current && !userRef.current.contains(e.target)) setUserMenuOpen(false);
     };

@@ -14,48 +14,48 @@
 @catMuebles = c4
 @catInstrumentos = c5
 
-###
+### Estado de la API y de la base
 GET {{baseUrl}}/health
 
-###
+### Iniciar sesión como Ana
 # @name loginAna
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 { "email": "ana@correo.com", "password": "Usuario12345" }
 
-###
+### Iniciar sesión como administrador
 # @name loginAdmin
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 { "email": "admin@secondhand.com", "password": "Admin12345" }
 
-###
+### Iniciar sesión como Camilo
 # @name loginCamilo
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 { "email": "camilo.rojas@correo.com", "password": "Usuario12345" }
 
-###
+### Tokens que usan las peticiones de abajo
 @ana = {{loginAna.response.body.$.token}}
 @admin = {{loginAdmin.response.body.$.token}}
 @camilo = {{loginCamilo.response.body.$.token}}
 
-###
+### 401: contraseña incorrecta
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 { "email": "ana@correo.com", "password": "otraClave" }
 
-###
+### 403: cuenta inactiva
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 { "email": "sara@correo.com", "password": "Usuario12345" }
 
-###
+### Crear una cuenta
 POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
@@ -68,20 +68,20 @@ Content-Type: application/json
   "confirmPassword": "Secreta123"
 }
 
-###
+### 400: errores por campo
 POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 { "name": "", "email": "no-es-correo", "phone": "123", "location": "Marte", "password": "123" }
 
-###
+### 401: sin sesión
 GET {{baseUrl}}/users/me
 
-###
+### Mi perfil
 GET {{baseUrl}}/users/me
 Authorization: Bearer {{ana}}
 
-###
+### Editar mi perfil
 PUT {{baseUrl}}/users/me
 Authorization: Bearer {{ana}}
 Content-Type: application/json
@@ -92,58 +92,58 @@ Content-Type: application/json
   "location": "Teusaquillo"
 }
 
-###
+### 400: baja con la contraseña equivocada
 PATCH {{baseUrl}}/users/me/status
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 { "status": "Inactivo", "password": "NoEsMiClave1" }
 
-###
+### 403: la cuenta principal no se puede dar de baja
 PATCH {{baseUrl}}/users/me/status
 Authorization: Bearer {{admin}}
 Content-Type: application/json
 
 { "status": "Inactivo", "password": "Admin12345" }
 
-###
+### 403: listar usuarios sin ser administrador
 GET {{baseUrl}}/users
 Authorization: Bearer {{ana}}
 
-###
+### Últimos usuarios
 GET {{baseUrl}}/users?limit=7
 Authorization: Bearer {{admin}}
 
-###
+### Reactivar una cuenta
 PATCH {{baseUrl}}/users/{{sara}}/status
 Authorization: Bearer {{admin}}
 Content-Type: application/json
 
 { "status": "Activo" }
 
-###
+### Artículos disponibles
 GET {{baseUrl}}/items
 
-###
+### Buscar, filtrar, ordenar y paginar
 GET {{baseUrl}}/items?q=calculo&condition=Usado&condition=Como%20nuevo&sort=title&limit=5&page=1
 
-###
+### Filtrar por categoría y localidad
 GET {{baseUrl}}/items?category=Muebles&location=Kennedy
 
-###
+### Los cuatro más recientes
 GET {{baseUrl}}/items?limit=4&sort=recent
 
-###
+### Detalle de un artículo
 GET {{baseUrl}}/items/{{itemVictor}}
 
-###
+### 404: los inactivos no se ven sin sesión
 GET {{baseUrl}}/items/{{anaEscritorio}}
 
-###
+### Mis publicaciones
 GET {{baseUrl}}/items/mine
 Authorization: Bearer {{ana}}
 
-###
+### Publicar un artículo
 POST {{baseUrl}}/items
 Authorization: Bearer {{ana}}
 Content-Type: application/json
@@ -157,7 +157,7 @@ Content-Type: application/json
   "photos": ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="]
 }
 
-###
+### 400: la categoría está inactiva
 POST {{baseUrl}}/items
 Authorization: Bearer {{ana}}
 Content-Type: application/json
@@ -171,7 +171,7 @@ Content-Type: application/json
   "photos": ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="]
 }
 
-###
+### Editar mi publicación
 PUT {{baseUrl}}/items/{{anaCalculo}}
 Authorization: Bearer {{ana}}
 Content-Type: application/json
@@ -185,14 +185,14 @@ Content-Type: application/json
   "photos": ["/images/items/calculo.jpg"]
 }
 
-###
+### 403: editar una publicación ajena
 PUT {{baseUrl}}/items/{{itemVictor}}
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 { "title": "No es mío" }
 
-###
+### 409: ya fue entregada
 PUT {{baseUrl}}/items/{{anaCalculadora}}
 Authorization: Bearer {{ana}}
 Content-Type: application/json
@@ -206,22 +206,22 @@ Content-Type: application/json
   "photos": ["/images/items/calculadora.jpg"]
 }
 
-###
+### Activar una publicación
 PATCH {{baseUrl}}/items/{{anaEscritorio}}/status
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 { "status": "Disponible" }
 
-###
+### Mis solicitudes
 GET {{baseUrl}}/requests
 Authorization: Bearer {{ana}}
 
-###
+### Solicitud aceptada, con los datos de contacto
 GET {{baseUrl}}/requests/{{solicitudAceptadaDeAna}}
 Authorization: Bearer {{ana}}
 
-###
+### Pedir en donación
 # @name solicitud
 POST {{baseUrl}}/requests
 Authorization: Bearer {{ana}}
@@ -233,7 +233,7 @@ Content-Type: application/json
   "message": "Hola, me serviría mucho para mis clases de estadística."
 }
 
-###
+### Proponer un intercambio
 POST {{baseUrl}}/requests
 Authorization: Bearer {{ana}}
 Content-Type: application/json
@@ -245,123 +245,123 @@ Content-Type: application/json
   "message": "Te ofrezco mi chaqueta impermeable a cambio del libro."
 }
 
-###
+### 400: pedir mi propio artículo
 POST {{baseUrl}}/requests
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 { "itemId": "{{anaCalculo}}", "type": "Donación", "message": "Es mi propio artículo." }
 
-###
+### Solicitudes que recibió Camilo
 GET {{baseUrl}}/requests/received
 Authorization: Bearer {{camilo}}
 
-###
+### Camilo acepta
 PATCH {{baseUrl}}/requests/{{solicitud.response.body.$.id}}
 Authorization: Bearer {{camilo}}
 Content-Type: application/json
 
 { "status": "Aceptada" }
 
-###
+### Ana cancela
 PATCH {{baseUrl}}/requests/{{solicitud.response.body.$.id}}
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 { "status": "Cancelada" }
 
-###
+### Solicitudes que recibió Ana
 GET {{baseUrl}}/requests/received
 Authorization: Bearer {{ana}}
 
-###
+### Ana acepta
 PATCH {{baseUrl}}/requests/{{recibidaPendiente}}
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 { "status": "Aceptada" }
 
-###
+### Ana deshace
 PATCH {{baseUrl}}/requests/{{recibidaPendiente}}
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 { "status": "Pendiente" }
 
-###
+### 409: no se elimina una solicitud pendiente
 DELETE {{baseUrl}}/requests/{{recibidaPendiente}}
 Authorization: Bearer {{ana}}
 
-###
+### Ana vuelve a aceptar
 PATCH {{baseUrl}}/requests/{{recibidaPendiente}}
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 { "status": "Aceptada" }
 
-###
+### Ana marca como entregado
 PATCH {{baseUrl}}/requests/{{recibidaPendiente}}
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 { "status": "Entregada" }
 
-###
+### 409: lo entregado ya no cambia
 PATCH {{baseUrl}}/requests/{{recibidaPendiente}}
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 { "status": "Pendiente" }
 
-###
+### Eliminar una solicitud rechazada
 DELETE {{baseUrl}}/requests/{{recibidaRechazada}}
 Authorization: Bearer {{ana}}
 
-###
+### Categorías
 GET {{baseUrl}}/categories
 
-###
+### Categorías activas
 GET {{baseUrl}}/categories?status=Activa
 
-###
+### Crear una categoría
 POST {{baseUrl}}/categories
 Authorization: Bearer {{admin}}
 Content-Type: application/json
 
 { "name": "Electrónica" }
 
-###
+### 409: nombre repetido
 POST {{baseUrl}}/categories
 Authorization: Bearer {{admin}}
 Content-Type: application/json
 
 { "name": "LIBROS" }
 
-###
+### 403: crear una categoría sin ser administrador
 POST {{baseUrl}}/categories
 Authorization: Bearer {{ana}}
 Content-Type: application/json
 
 { "name": "Juguetes" }
 
-###
+### Renombrar una categoría
 PUT {{baseUrl}}/categories/{{catMuebles}}
 Authorization: Bearer {{admin}}
 Content-Type: application/json
 
 { "name": "Muebles y decoración" }
 
-###
+### Activar una categoría
 PATCH {{baseUrl}}/categories/{{catInstrumentos}}/status
 Authorization: Bearer {{admin}}
 Content-Type: application/json
 
 { "status": "Activa" }
 
-###
+### Indicadores del panel
 GET {{baseUrl}}/admin/stats
 Authorization: Bearer {{admin}}
 
-###
+### 403: indicadores sin ser administrador
 GET {{baseUrl}}/admin/stats
 Authorization: Bearer {{ana}}

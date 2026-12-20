@@ -1,3 +1,4 @@
+// Bogotá está siempre en UTC-5, sin horario de verano.
 const OFFSET_MS = -5 * 60 * 60 * 1000;
 
 export function toBogotaISO(date) {
