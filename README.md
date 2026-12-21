@@ -154,9 +154,10 @@ docs/              documentación técnica, licencias e imágenes de este README
 
 [docs/TECNICO.md](docs/TECNICO.md) explica la arquitectura, las cuentas, los estados de artículos y solicitudes, las operaciones de la API, la configuración, el despliegue en Vercel, las pruebas y lo que falta.
 
-## Autor
+## Autores
 
-Victor Díaz · [victikordiaz.dev](https://victikordiaz.dev) · [github.com/victikor-diaz](https://github.com/victikor-diaz)
+- Victor Díaz · [victikordiaz.dev](https://victikordiaz.dev) · [github.com/victikor-diaz](https://github.com/victikor-diaz)
+- Camila Gomez · [github.com/anca53100](https://github.com/anca53100)
 
 ## Licencia
 
