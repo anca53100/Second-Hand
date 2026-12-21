@@ -216,7 +216,7 @@ Son 16 pruebas en `backend/pruebas/api.test.js`. Levantan la API contra un Mongo
 
 ## Pendientes y límites
 
-- **Avisos:** no hay notificaciones ni chat. El texto de una solicitud pendiente todavía dice «Recibirás una notificación cuando haya novedad»; hoy hay que entrar a revisar.
+- **Avisos:** no hay notificaciones ni chat. Para saber si ya respondieron una solicitud hay que entrar a Mis solicitudes.
 - **Pruebas del frontend:** no hay. La revisión automática solo comprueba que compile.
 - **Fotos en la base:** guardarlas en base64 es simple, pero hace crecer la base. Con más uso convendría un servicio de archivos.
 - **Explorar:** el sitio descarga todos los artículos disponibles y los filtra en el navegador, de 9 en 9. La API ya pagina; falta usarla desde ahí.

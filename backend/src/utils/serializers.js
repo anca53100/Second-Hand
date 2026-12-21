@@ -76,7 +76,7 @@ export function serializeItem(item, viewer, { coverOnly = false } = {}) {
 }
 
 const NOTES = {
-  Pendiente: 'Esperando respuesta del donante. Recibirás una notificación cuando haya novedad.',
+  Pendiente: 'Esperando respuesta del donante. Cuando responda, lo verás aquí.',
   Aceptada: 'Tu solicitud fue aceptada. Contacta al miembro para coordinar la entrega.',
   Rechazada: 'El artículo ya no está disponible o el donante no pudo atender tu solicitud.',
   Entregada: 'El donante marcó el artículo como entregado.',
